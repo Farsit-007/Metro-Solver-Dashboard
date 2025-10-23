@@ -269,7 +269,7 @@ export default function TaskModal() {
             </div>
 
             {/* Color Options */}
-            <div className="flex gap-2 justify-center">
+            <div className="flex gap-2 justify-between">
               {colorOptions.map((color, index) => (
                 <div
                   key={index}

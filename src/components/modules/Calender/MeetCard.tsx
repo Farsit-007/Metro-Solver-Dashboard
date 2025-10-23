@@ -13,7 +13,7 @@ interface MeetingInfo {
 
 export default function MeetingCard({ meeting }: { meeting: MeetingInfo }) {
   return (
-    <div className="relative w-[200px] rounded-2xl border border-gray-200 bg-white shadow-sm p-3 flex flex-col justify-between overflow-hidden">
+    <div className="relative w-[200px] rounded-2xl  bg-white shadow-sm p-3 flex flex-col justify-between overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none opacity-30"
         style={{
