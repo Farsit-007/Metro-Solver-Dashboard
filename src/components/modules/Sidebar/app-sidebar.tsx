@@ -4,10 +4,8 @@ import {
   Home,
   Search,
   Settings,
-  User,
   ChevronRight,
   LogOut,
-  UserCircle,
   Clock,
   Calendar,
   Users,
@@ -54,7 +52,6 @@ const navigation = [
 
 export function AppSidebar({ children }: { children: React.ReactNode }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const [isProfileOpen, setIsProfileOpen] = useState(false);
   const pathname = usePathname();
 
   return (
@@ -142,7 +139,11 @@ export function AppSidebar({ children }: { children: React.ReactNode }) {
         {/* User Profile */}
         <div className="p-4 ">
           <button className="w-full cursor-pointer flex items-center gap-3 px-3 py-2 text-sm  rounded-md transition-colors hover-lift">
-            <LogOut className="w-4 h-4" />
+            {!isCollapsed ? (
+              <LogOut className="w-4 h-4" />
+            ) : (
+              <LogOut className="w-10 h-10" />
+            )}
             {!isCollapsed && "Logout"}
           </button>
         </div>
@@ -170,59 +171,22 @@ export function AppSidebar({ children }: { children: React.ReactNode }) {
             <div className="flex items-center gap-3">
               <div className="bg-[#F7F7F7] rounded-full p-2 border">
                 <BellDotIcon
-                className="cursor-pointer text-gray-700"
-                size={20}
-              />
+                  className="cursor-pointer text-gray-700"
+                  size={20}
+                />
               </div>
 
-              <div className="relative">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="hover:bg-sidebar-accent hover-lift p-1"
-                  onClick={() => setIsProfileOpen(!isProfileOpen)}
-                >
-                  <Avatar className="w-7 h-7 border-2 border-primary/20">
-                    <AvatarImage src="/professional-avatar.png" />
-                    <AvatarFallback className="bg-primary text-primary-foreground text-xs">
-                      JD
-                    </AvatarFallback>
-                  </Avatar>
-                </Button>
-
-                {isProfileOpen && (
-                  <div className="absolute right-0 top-full mt-2 w-48 bg-card border border-border rounded-lg shadow-lg z-50 animate-fade-in">
-                    <div className="p-2">
-                      <div className="px-3 py-2 border-b border-border">
-                        <p className="text-sm font-medium text-foreground">
-                          John Doe
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          john@example.com
-                        </p>
-                      </div>
-                      <div className="mt-2 space-y-1">
-                        <button className="w-full flex items-center gap-3 px-3 py-2 text-sm text-foreground hover:bg-sidebar-accent rounded-md transition-colors hover-lift">
-                          <UserCircle className="w-4 h-4" />
-                          Profile
-                        </button>
-                        <button className="w-full flex items-center gap-3 px-3 py-2 text-sm text-foreground hover:bg-sidebar-accent rounded-md transition-colors hover-lift">
-                          <User className="w-4 h-4" />
-                          Account
-                        </button>
-                        <button className="w-full flex items-center gap-3 px-3 py-2 text-sm text-foreground hover:bg-sidebar-accent rounded-md transition-colors hover-lift">
-                          <Settings className="w-4 h-4" />
-                          Settings
-                        </button>
-                        <div className="border-t border-border my-1" />
-                        <button className="w-full flex items-center gap-3 px-3 py-2 text-sm text-destructive hover:bg-destructive/10 rounded-md transition-colors hover-lift">
-                          <LogOut className="w-4 h-4" />
-                          Logout
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )}
+              <div className="relative flex items-center gap-3">
+                <Avatar className="w-10 h-10  cursor-pointer ">
+                  <AvatarImage src="/Avatar.png" />
+                  <AvatarFallback className="bg-primary text-primary-foreground text-xs">
+                    JD
+                  </AvatarFallback>
+                </Avatar>
+                <div>
+                  <h3 className="font-bold">Shorab Hossen</h3>
+                  <small className="text-gray-800">Ui Ux Desinger</small>
+                </div>
               </div>
             </div>
           </div>
