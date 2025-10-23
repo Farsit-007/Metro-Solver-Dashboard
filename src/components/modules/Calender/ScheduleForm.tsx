@@ -209,7 +209,8 @@ export default function MeetingScheduleModal() {
             </div>
 
             {/* Due Date */}
-            <div className="space-y-2">
+              <div className="grid grid-cols-2 gap-4">
+                 <div className="space-y-2">
               <Label htmlFor="dueDate" className="text-sm font-semibold">
                 Due Date
               </Label>
@@ -222,6 +223,8 @@ export default function MeetingScheduleModal() {
                 />
               </div>
             </div>
+              </div>
+           
 
             {/* Conversation Type */}
             <div className="space-y-3">
